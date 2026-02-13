@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Karime 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:black;
+    overflow:hidden;
+    color:white;
+    text-align:center;
+    font-family:'Cormorant Garamond', serif;
+}
+
+button{
+    margin:15px;
+    padding:10px 25px;
+    border:none;
+    border-radius:25px;
+    background:#ff4da6;
+    color:white;
+    cursor:pointer;
+}
+
+#noBtn{
+    position:absolute;
+}
+
+#intro{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+}
+
+#constelacion{
+    display:none;
+    position:absolute;
+    width:100%;
+    height:100%;
+}
+
+canvas{
+    position:absolute;
+    top:0;
+    left:0;
+}
+
+#fraseUniverso{
+    position:absolute;
+    bottom:20%;
+    width:100%;
+    font-size:20px;
+    opacity:0;
+    transition:opacity 2s;
+}
+
+/* CARTA */
+#carta{
+    display:none;
+    background:#fffaf3;
+    color:#5a3e36;
+    padding:40px;
+    border-radius:20px;
+    max-width:600px;
+    margin:100px auto;
+}
+
+#carta h2{
+    font-family:'Great Vibes', cursive;
+    font-size:2.5em;
+    color:#c94f7c;
+}
+
+img{
+    width:250px;
+    margin-top:20px;
+    border-radius:15px;
+    opacity:0;
+    transition:opacity 3s;
+}
+
+.petalo{
+    position:fixed;
+    top:-20px;
+    font-size:18px;
+    animation: caer linear infinite;
+}
+@keyframes caer{
+    0%{transform:translateY(0);}
+    100%{transform:translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+    <h1 style="font-family:'Great Vibes';font-size:3em;">Con cariño para Karime 💖</h1>
+    <button onclick="mostrarConstelacion()">Descubrir sorpresa ✨</button>
+    <button id="noBtn">No 😅</button>
+</div>
+
+<div id="constelacion">
+    <canvas id="canvas"></canvas>
+    <div id="fraseUniverso">
+        En este universo infinito, coincidir contigo fue mi estrella favorita.
+    </div>
+</div>
+
+<div id="carta">
+    <h2>Para ti 💌</h2>
+    <p id="mensaje"></p>
+    <img id="foto" src="foto.PNG">
+</div>
+
+<audio id="buh" src="buh.mp3"></audio>
+<audio id="musica" src="sorpresa.mp3"></audio>
+
+<script>
+
+// BOTON NO
+const noBtn=document.getElementById("noBtn");
+const buh=document.getElementById("buh");
+
+noBtn.addEventListener("mouseover",()=>{
+    const x=Math.random()*(window.innerWidth-100);
+    const y=Math.random()*(window.innerHeight-50);
+    noBtn.style.left=x+"px";
+    noBtn.style.top=y+"px";
+    buh.play();
+});
+
+// CONSTELACION
+function mostrarConstelacion(){
+    document.getElementById("intro").style.display="none";
+    document.getElementById("constelacion").style.display="block";
+
+    const canvas=document.getElementById("canvas");
+    const ctx=canvas.getContext("2d");
+
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+
+    const puntos=[
+        // K
+        {x:200,y:200},{x:200,y:400},
+        {x:200,y:300},{x:300,y:200},
+        {x:200,y:300},{x:300,y:400},
+        // C
+        {x:500,y:200},{x:450,y:250},
+        {x:430,y:320},{x:450,y:390},
+        {x:500,y:440}
+    ];
+
+    let i=0;
+
+    function dibujar(){
+        if(i<puntos.length-1){
+            ctx.beginPath();
+            ctx.moveTo(puntos[i].x,puntos[i].y);
+            ctx.lineTo(puntos[i+1].x,puntos[i+1].y);
+            ctx.strokeStyle="white";
+            ctx.lineWidth=2;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(puntos[i].x,puntos[i].y,4,0,Math.PI*2);
+            ctx.fillStyle="white";
+            ctx.fill();
+
+            i++;
+            setTimeout(dibujar,400);
+        }else{
+            document.getElementById("fraseUniverso").style.opacity=1;
+
+            setTimeout(()=>{
+                document.getElementById("constelacion").style.display="none";
+                abrirCarta();
+            },4000);
+        }
+    }
+
+    dibujar();
+}
+
+// ABRIR CARTA
+function abrirCarta(){
+    document.getElementById("carta").style.display="block";
+    document.getElementById("musica").play();
+    escribir();
+    lluviaPetalos();
+}
+
+// TEXTO
+const texto="Este 14 de febrero me gustaría decirte que me alegra mucho habernos encontrado. Aunque llevamos poco tiempo, tienes algo que me cautivó desde el primer día y me encanta la forma en la que te estoy conociendo. Espero que tengas un día increíble.";
+let j=0;
+
+function escribir(){
+    if(j<texto.length){
+        document.getElementById("mensaje").innerHTML+=texto.charAt(j);
+        j++;
+        setTimeout(escribir,40);
+    }else{
+        document.getElementById("foto").style.opacity=1;
+    }
+}
+
+// PETALOS
+function lluviaPetalos(){
+    setInterval(()=>{
+        const petalo=document.createElement("div");
+        petalo.classList.add("petalo");
+        petalo.innerHTML="🌸";
+        petalo.style.left=Math.random()*100+"vw";
+        petalo.style.animationDuration=(Math.random()*5+5)+"s";
+        document.body.appendChild(petalo);
+        setTimeout(()=>petalo.remove(),10000);
+    },500);
+}
+
+</script>
+
+</body>
+</html>
